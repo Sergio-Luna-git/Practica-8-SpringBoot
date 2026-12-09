@@ -2,6 +2,12 @@ package com.frig0polla.practica8springbootsergioluna.types;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
+import org.hibernate.annotations.JoinColumnOrFormula;
+
+import java.util.HashSet;
+import java.util.Set;
 
 @Data
 @Entity
@@ -36,6 +42,32 @@ public class Characters {
     @Column(nullable = true)
     private String gender;
     //manytoone para planet_id
+
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @ManyToOne
+    @JoinColumn(
+            name = "id",
+            foreignKey = @ForeignKey(name = "fk_char_planet"))
+    private Planets planeta;
+
+    @ManyToMany(
+            cascade = CascadeType.PERSIST,
+            fetch = FetchType.LAZY)
+    @JoinTable(
+            name = "character_affiliations",
+            joinColumns = {
+                    @JoinColumn(
+                            name = "id_character",
+                            foreignKey = @ForeignKey(name = "FK_CHARAFF_CHARACT"))
+            },
+            inverseJoinColumns = {
+                    @JoinColumn(
+                            name = "id_film",
+                            foreignKey = @ForeignKey(name = "FK_CHARAFF_AFFIL"))
+            }
+    )
+    private Set<Affiliations> theAffiliations = new HashSet<>();
 
 
 }

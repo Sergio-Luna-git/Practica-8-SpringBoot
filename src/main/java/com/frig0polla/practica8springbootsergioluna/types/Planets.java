@@ -63,7 +63,7 @@ public class Planets {
             cascade = CascadeType.PERSIST,
             fetch = FetchType.LAZY)
     @ToString.Exclude
-    private List<Character> losPersonajes = new ArrayList<>();
+    private List<Characters> losPersonajes = new ArrayList<>();
 
 
 }
