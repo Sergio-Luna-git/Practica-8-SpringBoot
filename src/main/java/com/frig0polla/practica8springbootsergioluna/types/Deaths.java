@@ -4,11 +4,10 @@ import jakarta.persistence.*;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.ToString;
-import org.hibernate.annotations.JoinColumnOrFormula;
 
 @Data
 @Entity
-@Table( name = "Deaths")
+@Table(name = "deaths")
 public class Deaths {
     @Id
     @GeneratedValue( strategy = GenerationType.IDENTITY)
@@ -18,9 +17,23 @@ public class Deaths {
     @EqualsAndHashCode.Exclude
     @ManyToOne
     @JoinColumn(
-            name = "id",
+            name = "id_character",
             foreignKey = @ForeignKey(name = "fk_death_charact"))
     private Characters character;
 
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @ManyToOne
+    @JoinColumn(
+            name = "id_killer",
+            foreignKey = @ForeignKey(name = "fk_death_killer"))
+    private Characters killer;
 
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @ManyToOne
+    @JoinColumn(
+            name = "id_film",
+            foreignKey = @ForeignKey(name = "fk_death_film"))
+    private Films film;
 }

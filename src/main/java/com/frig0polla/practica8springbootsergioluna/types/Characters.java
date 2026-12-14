@@ -11,7 +11,7 @@ import java.util.Set;
 
 @Data
 @Entity
-@Table(name = "Characters")
+@Table(name = "characters")
 public class Characters {
 
     @Id
@@ -47,7 +47,7 @@ public class Characters {
     @EqualsAndHashCode.Exclude
     @ManyToOne
     @JoinColumn(
-            name = "id",
+            name = "planet_id",
             foreignKey = @ForeignKey(name = "fk_char_planet"))
     private Planets planeta;
 
@@ -63,11 +63,17 @@ public class Characters {
             },
             inverseJoinColumns = {
                     @JoinColumn(
-                            name = "id_film",
+                            name = "id_affiliation",
                             foreignKey = @ForeignKey(name = "FK_CHARAFF_AFFIL"))
             }
     )
     private Set<Affiliations> theAffiliations = new HashSet<>();
 
-
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
+    @ManyToMany(
+            mappedBy = "theCharacters",
+            cascade = CascadeType.PERSIST,
+            fetch = FetchType.LAZY)
+    private Set<Films> theFilms = new HashSet<>();
 }

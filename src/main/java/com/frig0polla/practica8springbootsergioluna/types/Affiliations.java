@@ -2,14 +2,13 @@ package com.frig0polla.practica8springbootsergioluna.types;
 
 import jakarta.persistence.*;
 import lombok.Data;
-import org.hibernate.boot.model.source.spi.FetchCharacteristics;
 
 import java.util.HashSet;
 import java.util.Set;
 
 @Data
 @Entity
-@Table( name = "Affiliations")
+@Table(name = "affiliations")
 public class Affiliations {
 
     @Id
@@ -22,7 +21,7 @@ public class Affiliations {
     @ManyToMany(
             cascade = CascadeType.PERSIST,
             fetch = FetchType.LAZY,
-            mappedBy = "lasAffiliations")
+            mappedBy = "theAffiliations")
     private Set<Characters> theCharacters =  new HashSet<>();
 
 }

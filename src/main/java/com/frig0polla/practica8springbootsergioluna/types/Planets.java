@@ -59,7 +59,7 @@ public class Planets {
     private String url;
 
     @OneToMany(
-            mappedBy = "elPlaneta",
+            mappedBy = "planeta",
             cascade = CascadeType.PERSIST,
             fetch = FetchType.LAZY)
     @ToString.Exclude
