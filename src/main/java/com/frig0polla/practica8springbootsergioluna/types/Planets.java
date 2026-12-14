@@ -2,9 +2,8 @@ package com.frig0polla.practica8springbootsergioluna.types;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 import lombok.ToString;
-import org.hibernate.annotations.CreationTimestamp;
-import org.hibernate.annotations.UpdateTimestamp;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -47,11 +46,9 @@ public class Planets {
     @Column(nullable = true)
     private Long population;
 
-    @CreationTimestamp
     @Column(name = "created_date", nullable = true)
     private LocalDate createdDate;
 
-    @UpdateTimestamp
     @Column(name = "update_time", nullable = true)
     private LocalDate updateTime;
 
@@ -63,6 +60,7 @@ public class Planets {
             cascade = CascadeType.PERSIST,
             fetch = FetchType.LAZY)
     @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     private List<Characters> losPersonajes = new ArrayList<>();
 
 

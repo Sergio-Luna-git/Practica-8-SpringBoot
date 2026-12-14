@@ -2,6 +2,8 @@ package com.frig0polla.practica8springbootsergioluna.types;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -18,6 +20,8 @@ public class Affiliations {
     @Column( nullable = true)
     private String affiliation;
 
+    @ToString.Exclude
+    @EqualsAndHashCode.Exclude
     @ManyToMany(
             cascade = CascadeType.PERSIST,
             fetch = FetchType.LAZY,
